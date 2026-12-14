@@ -137,6 +137,18 @@ The scripts in this repository stay free and MIT-licensed. The hosted versions b
 - [ATS Jobs Scraper](https://apify.com/fecklesspleb/ats-jobs-scraper) — the Actor this repo's optional `apify` source already calls. Adds Workday, Workable, Recruitee, Teamtailor, Polymer and HireHive (nine ATS in all) in one schema. Pay per event, $0.002 per job ($2.00 per 1,000 jobs).
 - [Remote Jobs Aggregator](https://apify.com/fecklesspleb/remote-jobs-aggregator) — Remote OK and Jobicy listings in one deduplicated feed, which the free script does not read. Pay per event, $0.001 per job ($1.00 per 1,000 jobs).
 
+## Live tag and data-only drift
+
+The daily workflow commits `data/jobs.csv` and `data/new_jobs.csv` to `main`, so `main` moves every day. The workflow is not pinned to a tag: each scheduled run uses whatever `main` is at that moment.
+
+Commits that only touch `data/*.csv` are exempt from the tagged-commit rule. The live tag therefore marks the last commit that changed anything outside `data/`. To check that the tag still describes the code that runs:
+
+```bash
+git diff --stat <tag>..main -- . ':!data'
+```
+
+An empty result means the live code is the tagged code. If it prints anything, the repository gets a new tag on the latest code commit. Existing tags are never moved or deleted.
+
 ## License
 
 MIT
